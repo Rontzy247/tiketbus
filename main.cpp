@@ -32,20 +32,21 @@ int main() {
     do {
         tampilkanMenu();
 
-        int pilihan;
+        // Menggunakan string agar aman saat diketik huruf/simbol
+        string pilihan;
         cout << "Pilih tujuan (1/2/3): ";
         cin >> pilihan;
 
         string tujuan;
         int harga;
 
-        if (pilihan == 1) {
+        if (pilihan == "1") {
             tujuan = "Malang - Surabaya";
             harga = 35000;
-        } else if (pilihan == 2) {
+        } else if (pilihan == "2") {
             tujuan = "Malang - Pasuruan";
             harga = 20000;
-        } else if (pilihan == 3) {
+        } else if (pilihan == "3") {
             tujuan = "Malang - Jombang";
             harga = 25000;
         } else {
@@ -67,30 +68,19 @@ int main() {
         }
 
         int umur;
+        cout << "Masukkan umur mu: ";
+        cin >> umur;
 
-        while (true) {
-            cout << "Masukkan umur mu: ";
+        // Validasi umur cukup menggunakan while biasa
+        while (umur < 0 || umur > 120) {
+            cout << "Umur tidak valid! Masukkan umur mu lagi: ";
             cin >> umur;
-
-            if (cin.fail()) {
-                cin.clear();
-                cin.ignore(1000, '\n');
-                cout << "Input harus berupa angka!\n";
-                continue;
-            }
-
-            if (umur < 0 || umur > 120) {
-                cout << "Umur tidak valid! Coba lagi.\n";
-                continue;
-            }
-
-            break;
         }
 
         int totalDiskon = 0;
 
         if (umur < 18) {
-            totalDiskon = (harga * 1 / 100) * jumlah;
+            totalDiskon = (harga * jumlah) * 1 / 100;
         }
 
         int total = (harga * jumlah) - totalDiskon;
