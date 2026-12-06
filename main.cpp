@@ -68,28 +68,34 @@ int main() {
 
         int total = 0;
         int totalDiskon = 0;
-
         int umur;
-        cout << "Masukkan umur mu: ";
-        cin >> umur;
 
-        if (umur < 0 || umur > 120) {
-            cout << "Umur tidak valid!\n";
-            total = -1;
+        while (true) {
+            cout << "Masukkan umur mu: ";
+            cin >> umur;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Input harus berupa angka!\n";
+                continue;
+            }
+
+            if (umur < 0 || umur > 120) {
+                cout << "Umur tidak valid! Coba lagi.\n";
+                continue;
+            }
+
             break;
         }
 
+        int totalDiskon = 0;
+
         if (umur < 18) {
-            totalDiskon += harga * 1 / 100;
+            totalDiskon = (harga * 1 / 100) * jumlah;
         }
 
-        total += harga - diskon;
-
-        if (total == -1) {
-            cout << "gagal! Silahkan memesan tiket ulang ketik (y/Y): ";
-            cin >> ulangi;
-            continue;
-        }
+        int total = (harga * jumlah) - totalDiskon;
 
         tampilkanTiket(tujuan, harga, jumlah,
                        totalDiskon, total);
