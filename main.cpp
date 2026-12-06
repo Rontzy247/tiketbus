@@ -66,8 +66,6 @@ int main() {
             continue;
         }
 
-        int total = 0;
-        int totalDiskon = 0;
         int umur;
 
         while (true) {
