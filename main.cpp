@@ -13,14 +13,15 @@ void tampilkanMenu() {
     cout << "===================================\n";
 }
 
-void tampilkanTiket(string tujuan, int harga, int jumlah) {
-    int total = harga * jumlah;
+void tampilkanTiket(string tujuan, int harga, int jumlah,
+                    int totalDiskon, int totalBayar) {
 
     cout << "\n========== TIKET BUS ==========\n";
     cout << "Tujuan           : " << tujuan << "\n";
     cout << "Harga per tiket  : Rp " << harga << "\n";
     cout << "Jumlah penumpang : " << jumlah << "\n";
-    cout << "Total pembayaran : Rp " << total << "\n";
+    cout << "Total diskon     : Rp " << totalDiskon << "\n";
+    cout << "Total pembayaran : Rp " << totalBayar << "\n";
     cout << "================================\n";
     cout << "Terima kasih telah memesan tiket!\n";
 }
@@ -60,14 +61,41 @@ int main() {
 
         if (jumlah <= 0) {
             cout << "Jumlah penumpang harus lebih dari 0!\n";
-            cout << "gagal! silahkan memesan tiket ulang ketik (y/Y): ";
+            cout << "gagal! Silahkan memesan tiket ulang ketik (y/Y): ";
             cin >> ulangi;
             continue;
         }
 
-        tampilkanTiket(tujuan, harga, jumlah);
+        int total = 0;
+        int totalDiskon = 0;
 
-        cout << "\napakah anda mau memesan tiket lagi? ketik (y/Y), ingin mengakhiri ketik huruf selain (y/Y): ";
+        int umur;
+        cout << "Masukkan umur mu: ";
+        cin >> umur;
+
+        if (umur < 0 || umur > 120) {
+            cout << "Umur tidak valid!\n";
+            total = -1;
+            break;
+        }
+
+        if (umur < 18) {
+            totalDiskon += harga * 1 / 100;
+        }
+
+        total += harga - diskon;
+
+        if (total == -1) {
+            cout << "gagal! Silahkan memesan tiket ulang ketik (y/Y): ";
+            cin >> ulangi;
+            continue;
+        }
+
+        tampilkanTiket(tujuan, harga, jumlah,
+                       totalDiskon, total);
+
+        cout << "\nApakah anda mau memesan tiket lagi? "
+             << "Ketik (y/Y): ";
         cin >> ulangi;
 
     } while (ulangi == "y" || ulangi == "Y");
