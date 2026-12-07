@@ -67,20 +67,24 @@ int main() {
             continue;
         }
 
-        int umur;
-        cout << "Masukkan umur mu: ";
-        cin >> umur;
-
-        // Validasi umur cukup menggunakan while biasa
-        while (umur < 0 || umur > 120) {
-            cout << "Umur tidak valid! Masukkan umur mu lagi: ";
-            cin >> umur;
-        }
-
+        
         int totalDiskon = 0;
-
-        if (umur < 18) {
-            totalDiskon = (harga * jumlah) * 1 / 100;
+        
+        for (int i = 1; i <= jumlah; i++) {
+            int umur;
+        
+            cout << "Masukkan umur penumpang ke-" << i << ": ";
+            cin >> umur;
+        
+            while (umur < 0 || umur > 120) {
+                cout << "Umur tidak valid! Masukkan lagi: ";
+                cin >> umur;
+            }
+        
+            // Diskon 1% untuk setiap penumpang di bawah 18 tahun
+            if (umur < 18) {
+                totalDiskon += harga * 1 / 100;
+            }
         }
 
         int total = (harga * jumlah) - totalDiskon;
