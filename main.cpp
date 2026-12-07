@@ -93,7 +93,7 @@ int main() {
                        totalDiskon, total);
 
         cout << "\nApakah anda mau memesan tiket lagi? "
-             << "Ketik (y/Y): ";
+             << "Ketik (y/Y) atau Ketik n untuk mengakhiri: ";
         cin >> ulangi;
 
     } while (ulangi == "y" || ulangi == "Y");
